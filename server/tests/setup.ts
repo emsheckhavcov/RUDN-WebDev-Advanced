@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { parseEnv } from "node:util";
 
-function readTestConfig(): Record<string, string> {
+function readTestConfig() {
   try {
     return parseEnv(readFileSync(new URL("../.env.test", import.meta.url), "utf8"));
   } catch {
