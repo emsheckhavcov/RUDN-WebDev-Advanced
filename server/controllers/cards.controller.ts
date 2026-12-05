@@ -6,6 +6,12 @@ import {
   updateCardDone,
 } from "../services/cards.service.ts";
 
+function parseCardId(value: unknown): number | undefined {
+  if (typeof value !== "string" || !/^[0-9]+$/.test(value)) return undefined;
+  const id = Number(value);
+  return Number.isInteger(id) && id > 0 && id <= 2_147_483_647 ? id : undefined;
+}
+
 export async function getCards(_req: Request, res: Response): Promise<void> {
   res.json(await getAllCards());
 }
@@ -20,7 +26,11 @@ export async function removeCard(
   req: Request,
   res: Response,
 ): Promise<void> {
-  const id = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
+  const id = parseCardId(req.params.id);
+  if (id === undefined) {
+    res.status(400).json({ error: "Некорректный id карточки" });
+    return;
+  }
   const wasDeleted = await deleteCard(id);
   if (!wasDeleted) {
     res.status(404).json({ error: `Карточка с id "${id}" не найдена` });
@@ -34,7 +44,11 @@ export async function patchCardDone(
   req: Request,
   res: Response,
 ): Promise<void> {
-  const id = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
+  const id = parseCardId(req.params.id);
+  if (id === undefined) {
+    res.status(400).json({ error: "Некорректный id карточки" });
+    return;
+  }
   const { isDone } = req.body;
   const updatedCard = await updateCardDone(id, isDone);
 
