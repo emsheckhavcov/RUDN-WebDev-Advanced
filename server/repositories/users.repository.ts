@@ -38,3 +38,15 @@ export async function insert(
     throw error;
   }
 }
+
+export async function findByEmailWithHash(
+  email: string,
+): Promise<{ user: User; passwordHash: string } | null> {
+  const result = await pool.query<UserRow & { password_hash: string }>(
+    `SELECT id, email, display_name, role, password_hash
+     FROM users WHERE email = $1`,
+    [email],
+  );
+  const row = result.rows[0];
+  return row ? { user: toUser(row), passwordHash: row.password_hash } : null;
+}
