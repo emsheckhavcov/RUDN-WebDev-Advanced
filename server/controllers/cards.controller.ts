@@ -37,8 +37,12 @@ export async function removeCard(
     res.status(400).json({ error: "Некорректный id карточки" });
     return;
   }
-  const wasDeleted = await deleteCard(id);
-  if (!wasDeleted) {
+  const result = await deleteCard(id, currentUser(req));
+  if (result === "forbidden") {
+    res.status(403).json({ error: "Удалять можно только свои карточки" });
+    return;
+  }
+  if (result === "not-found") {
     res.status(404).json({ error: `Карточка с id "${id}" не найдена` });
     return;
   }
@@ -56,12 +60,15 @@ export async function patchCardDone(
     return;
   }
   const { isDone } = req.body;
-  const updatedCard = await updateCardDone(id, isDone);
-
-  if (!updatedCard) {
+  const result = await updateCardDone(id, isDone, currentUser(req));
+  if (result.status === "forbidden") {
+    res.status(403).json({ error: "Отмечать можно только свои карточки" });
+    return;
+  }
+  if (result.status === "not-found") {
     res.status(404).json({ error: `Карточка с id "${id}" не найдена` });
     return;
   }
 
-  res.status(200).json(updatedCard);
+  if (result.status === "ok") res.status(200).json(result.card);
 }
