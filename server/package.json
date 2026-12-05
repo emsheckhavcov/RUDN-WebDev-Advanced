@@ -5,17 +5,19 @@
   "main": "index.js",
   "scripts": {
     "dev": "node --env-file=.env --watch index.ts",
-    "db:reset": "psql -X -v ON_ERROR_STOP=1 --single-transaction -d kanban -f db/schema.sql -f db/seed.sql"
+    "db:reset": "psql -X -v ON_ERROR_STOP=1 --single-transaction -d \"${PGDATABASE:-kanban}\" -f db/schema.sql -f db/seed.sql"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "module",
   "dependencies": {
+    "bcryptjs": "^3.0.3",
     "express": "^5.3.0",
     "pg": "^8.23.1"
   },
   "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.5",
     "@types/pg": "^8.23.1",
