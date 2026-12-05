@@ -1,0 +1,113 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: Канбан
+meta:
+  id: wrk_0a6e38abada541a9872726d7ce2d7000
+  description: Проверки семинара 7 на отдельной учебной базе.
+collection:
+  - name: auth
+    meta:
+      id: fld_0a6e38abada541a9872726d7ce2d7002
+      sortKey: 1000
+    children:
+      - name: "Регистрация"
+        meta:
+          id: req_0a6e38abada541a9872726d7ce2d7010
+          sortKey: 1000
+        method: POST
+        url: "{{ _.baseUrl }}/auth/register"
+        body:
+          mimeType: application/json
+          text: "{\n  \"email\": \"ivan@example.com\",\n  \"password\": \"test1234\"\n}"
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          cookies:
+            send: true
+            store: true
+      - name: "Вход Анной"
+        meta:
+          id: req_0a6e38abada541a9872726d7ce2d7011
+          sortKey: 1001
+        method: POST
+        url: "{{ _.baseUrl }}/auth/login"
+        body:
+          mimeType: application/json
+          text: "{\n  \"email\": \"anna@example.com\",\n  \"password\": \"qwerty123\"\n}"
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          cookies:
+            send: true
+            store: true
+      - name: "Выход"
+        meta:
+          id: req_0a6e38abada541a9872726d7ce2d7012
+          sortKey: 1002
+        method: POST
+        url: "{{ _.baseUrl }}/auth/logout"
+        settings:
+          cookies:
+            send: true
+            store: true
+  - name: cards
+    meta:
+      id: fld_0a6e38abada541a9872726d7ce2d7003
+      sortKey: 2000
+    children:
+      - name: "Список карточек"
+        meta:
+          id: req_0a6e38abada541a9872726d7ce2d7013
+          sortKey: 1003
+        method: GET
+        url: "{{ _.baseUrl }}/cards"
+        settings:
+          cookies:
+            send: true
+            store: true
+      - name: "Создать карточку"
+        meta:
+          id: req_0a6e38abada541a9872726d7ce2d7014
+          sortKey: 1004
+        method: POST
+        url: "{{ _.baseUrl }}/cards"
+        body:
+          mimeType: application/json
+          text: "{\n  \"title\": \"Карточка из Insomnia\"\n}"
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          cookies:
+            send: true
+            store: true
+      - name: "Удалить карточку Анны"
+        meta:
+          id: req_0a6e38abada541a9872726d7ce2d7015
+          sortKey: 1005
+        method: DELETE
+        url: "{{ _.baseUrl }}/cards/{{ _.annaCardId }}"
+        settings:
+          cookies:
+            send: true
+            store: true
+      - name: "Удалить карточку Бориса"
+        meta:
+          id: req_0a6e38abada541a9872726d7ce2d7016
+          sortKey: 1006
+        method: DELETE
+        url: "{{ _.baseUrl }}/cards/{{ _.borisCardId }}"
+        settings:
+          cookies:
+            send: true
+            store: true
+environments:
+  name: Base Environment
+  meta:
+    id: env_0a6e38abada541a9872726d7ce2d7001
+  data:
+    baseUrl: http://localhost:3001
+    annaCardId: 1
+    borisCardId: 2
