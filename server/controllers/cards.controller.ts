@@ -1,4 +1,5 @@
 import type { Request, Response } from "express";
+import { currentUser } from "../middleware/requireAuth.ts";
 import {
   createCard,
   deleteCard,
@@ -23,7 +24,7 @@ export async function getCards(req: Request, res: Response): Promise<void> {
 
 export async function postCard(req: Request, res: Response): Promise<void> {
   const { title } = req.body;
-  const newCard = await createCard(title);
+  const newCard = await createCard(title, currentUser(req).id);
   res.status(201).json(newCard);
 }
 
