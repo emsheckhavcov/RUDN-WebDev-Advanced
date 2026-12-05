@@ -5,8 +5,8 @@ import * as cards from "../repositories/cards.repository.ts";
 // Это id пользователя из seed.sql — после npm run db:reset он всегда равен 1.
 const CURRENT_USER_ID = 1;
 
-export async function getAllCards(): Promise<Card[]> {
-  return cards.findAll();
+export async function getAllCards(hideDone: boolean): Promise<Card[]> {
+  return cards.findAll(hideDone);
 }
 
 export async function createCard(title: string): Promise<Card> {

@@ -12,8 +12,13 @@ function parseCardId(value: unknown): number | undefined {
   return Number.isInteger(id) && id > 0 && id <= 2_147_483_647 ? id : undefined;
 }
 
-export async function getCards(_req: Request, res: Response): Promise<void> {
-  res.json(await getAllCards());
+export async function getCards(req: Request, res: Response): Promise<void> {
+  const value = req.query.hideDone;
+  if (value !== undefined && value !== "true" && value !== "false") {
+    res.status(400).json({ error: "hideDone должен быть равен true или false" });
+    return;
+  }
+  res.json(await getAllCards(value === "true"));
 }
 
 export async function postCard(req: Request, res: Response): Promise<void> {
