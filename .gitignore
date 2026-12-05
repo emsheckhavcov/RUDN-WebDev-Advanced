@@ -33,3 +33,6 @@ dist-ssr
 # они лежат в .gigacode/skills/ и приезжают вместе с клоном
 .gigacode/*
 !.gigacode/skills/
+
+# Локальные настройки автоматических тестов
+.env.test
