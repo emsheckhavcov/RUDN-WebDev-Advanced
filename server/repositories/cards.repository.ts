@@ -29,6 +29,14 @@ export async function findAll(hideDone: boolean): Promise<Card[]> {
   return result.rows.map(toCard);
 }
 
+export async function findOwnerId(id: number): Promise<number | null> {
+  const result = await pool.query<{ owner_id: number }>(
+    "SELECT owner_id FROM cards WHERE id = $1",
+    [id],
+  );
+  return result.rows[0]?.owner_id ?? null;
+}
+
 export async function insert(title: string, ownerId: number): Promise<Card> {
   const result = await pool.query<CardRow>(
     `INSERT INTO cards (title, owner_id)
